@@ -569,7 +569,7 @@ export function CryptoExchangeTab() {
               Bot Intradía <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-semibold">$1,000.00 Base</span>
             </h1>
             <p className="text-xs text-slate-400 mt-0.5">
-              Estrategia v4 Bidireccional · velas 4h · Largos + Cortos + Rendimiento 4.5% • 1 USD = ${usdToMxn.toFixed(2)} MXN
+              Estrategia v4.1 Bidireccional · velas 4h · 4 Blue Chips Compuesto + Rendimiento 4.5% • 1 USD = ${usdToMxn.toFixed(2)} MXN
             </p>
           </div>
         </div>
@@ -747,7 +747,7 @@ export function CryptoExchangeTab() {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-lg md:text-xl font-extrabold text-white">
-                  v4 Bidireccional 4h
+                  v4.1 Bidireccional 4h
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border bg-cyan-500/20 text-cyan-300 border-cyan-500/30">
                   ACTIVO
@@ -763,7 +763,7 @@ export function CryptoExchangeTab() {
 
             <div className="mt-2 border-t border-slate-800/80 pt-2 space-y-2">
               <div className="text-[10px] font-mono text-slate-400 truncate" title="BTC > EMA50 diaria: solo largos · BTC < EMA50 diaria: solo cortos · cierre inmediato si cambia el régimen">
-                SL: -5% | BE: +3% | TP1: +3% (50%) | Trailing 2% tras +10% | Cierre por cambio de régimen
+                SL: -5% | BE: +3% | TP1: +3% (30%) | Trailing 3% tras +10% | 25% compuesto × 4 activos | Cooldown 4h
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -994,10 +994,10 @@ export function CryptoExchangeTab() {
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-cyan-400" />
-                  Estrategia v4 Bidireccional · 4h
+                  Estrategia v4.1 Bidireccional · 4h
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  Parámetros fijos validados con backtest de 3 años y prueba de robustez (243/243 combinaciones superan CETES). Solo lectura.
+                  Parámetros validados con backtest de 3 años (+120.5% / 30.2% CAGR) y prueba de robustez (243/243 combinaciones positivas en todos los años y &gt; CETES). Solo lectura.
                 </p>
               </div>
               <button onClick={() => setV4InfoOpen(false)} id="btn-close-v4-strategy" className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-all">
@@ -1030,16 +1030,17 @@ export function CryptoExchangeTab() {
               <table className="w-full text-xs">
                 <tbody className="divide-y divide-slate-800">
                   {[
-                    ['Activos', 'BTC/USDT · ETH/USDT · SOL/USDT'],
+                    ['Activos', 'BTC/USDT · ETH/USDT · SOL/USDT · BNB/USDT'],
                     ['Temporalidad', 'Velas de 4 horas (régimen con velas diarias de BTC)'],
-                    ['Tamaño por posición', '30% del capital base · 1 posición por activo'],
+                    ['Tamaño por posición', '25% del equity total (interés compuesto) · 1 posición por activo'],
+                    ['Cooldown por activo', '1 vela de 4h tras cierre total (evita re-entradas en la misma vela)'],
                     ['Stop Loss', '-5%'],
-                    ['Take Profit 1', '+3% → cierra 50%'],
+                    ['Take Profit 1', '+3% → cierra 30% (70% corre al trailing)'],
                     ['Break-even', 'Tras pico ≥ +3%, cierra si regresa a +0.3%'],
-                    ['Trailing stop', '2% desde el pico, una vez alcanzado +10%'],
+                    ['Trailing stop', '3% desde el pico, una vez alcanzado +10%'],
                     ['Cambio de régimen', 'Cierre inmediato de posiciones contrarias'],
                     ['Efectivo ocioso', 'Rendimiento simulado 4.5% anual (abono diario)'],
-                    ['Comisiones simuladas', 'Spot 0.10% · Futuros 0.05% por lado']
+                    ['Comisiones simuladas', 'Spot 0.10% · Futuros 0.05% por lado (descontadas del PnL neto)']
                   ].map(([k, v]) => (
                     <tr key={k}>
                       <td className="p-2.5 text-slate-400 font-semibold w-44 bg-slate-950/50">{k}</td>
@@ -1052,7 +1053,7 @@ export function CryptoExchangeTab() {
 
             <div className="grid grid-cols-3 gap-3 mb-4">
               {[
-                ['Rend. anual (backtest)', '~17–20%', 'text-emerald-300'],
+                ['Rend. anual (backtest)', '~26–30%', 'text-emerald-300'],
                 ['Caída máx. esperada', '~22%', 'text-rose-300'],
                 ['Evaluación', '31 dic 2026', 'text-cyan-300']
               ].map(([k, v, c]) => (
